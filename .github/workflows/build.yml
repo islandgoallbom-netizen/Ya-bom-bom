@@ -1,0 +1,22 @@
+name: Build BongMod PRX
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check files
+        run: |
+          ls -la
+          mkdir -p extracted
+          for z in *.zip; do
+            [ -e "$z" ] || continue
+            unzip -o "$z" -d extracted
+          done
+          find . extracted -maxdepth 4 -iname "makefile" || true
